@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "4TD9bJvr/sE=",
+  "success": true,
+  "projectFilePath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj",
+  "expectedPackageFiles": [
+    "/home/mplopes/.nuget/packages/microsoft.netcore.app.ref/8.0.28/microsoft.netcore.app.ref.8.0.28.nupkg.sha512",
+    "/home/mplopes/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.28/microsoft.aspnetcore.app.ref.8.0.28.nupkg.sha512"
+  ],
+  "logs": []
+}
