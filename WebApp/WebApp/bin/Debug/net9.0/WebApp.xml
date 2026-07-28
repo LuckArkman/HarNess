@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>WebApp</name>
+    </assembly>
+    <members>
+        <member name="M:WebApp.Controllers.AgentController.Prompt(WebApp.DTOs.AgentPromptRequest,System.Threading.CancellationToken)">
+            <summary>
+            Ponto de entrada principal do orquestrador de Agentes de IA.
+            Valida o input do usuário, carrega o contexto histórico, extrai skills relevantes e processa via IA.
+            </summary>
+            <param name="request">O prompt de entrada e o id da conversa atual</param>
+            <param name="cancellationToken">Token de cancelamento da requisição assíncrona</param>
+            <response code="200">Retorna a resposta processada pelo motor de Inteligência Artificial.</response>
+            <response code="400">Retorna quando o prompt for vazio ou mal formatado.</response>
+            <response code="403">Retorna quando o HarNess identificar uma tentativa de Jailbreak ou ataque.</response>
+        </member>
+        <member name="M:WebApp.Controllers.AgentController.Learn(SkillTree.DTOs.AgentTrace,System.Threading.CancellationToken)">
+            <summary>
+            Recebe o rastreio (Trace) do raciocínio do Agente e o transforma em uma nova Skill reutilizável.
+            </summary>
+        </member>
+        <member name="M:WebApp.Controllers.UsersController.Login(Middleware.DTOs.LoginRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Endpoint público para login de usuários.
+            </summary>
+        </member>
+        <member name="M:WebApp.Controllers.UsersController.Register(WebApp.DTOs.RegisterUserRequest,System.Threading.CancellationToken)">
+            <summary>
+            Cadastra um novo usuário. Restrito apenas para usuários com Role "Admin".
+            </summary>
+        </member>
+        <member name="M:WebApp.Controllers.UsersController.GetMe">
+            <summary>
+            Obtém dados do usuário atual a partir do Token JWT extraído.
+            </summary>
+        </member>
+        <member name="M:WebApp.Controllers.UsersController.GetById(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Obtém um usuário por ID. Permite acesso para Admin ou o próprio usuário logado.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,8 @@
+{
+  "Database, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/Database",
+  "HarNess, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/HarNess",
+  "Middleware, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/Middleware",
+  "Repositories, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/Repositories",
+  "SkillTree, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/SkillTree",
+  "WebApp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/run\/media\/mplopes\/be4865c3-a783-4ad8-8d35-f8b7d865948d\/HarNess\/WebApp\/WebApp"
+}

@@ -2,7 +2,10 @@ using Database.Contexts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Middleware.Extensions;
+using Middleware.Http; // Importa o TenantMiddleware
 using Repositories.Extensions;
+using HarNess.Extensions;
+using SkillTree.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,6 +41,13 @@ builder.Services.AddSwaggerGen(options =>
             Array.Empty<string>()
         }
     });
+
+    var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = System.IO.Path.Combine(AppContext.BaseDirectory, xmlFile);
+    if (System.IO.File.Exists(xmlPath))
+    {
+        options.IncludeXmlComments(xmlPath);
+    }
 });
 
 // Registrar Camadas
@@ -46,6 +56,8 @@ builder.Services.AddDbContext<PostgresDbContext>(options => options.UseNpgsql(co
 
 builder.Services.AddRepositories();
 builder.Services.AddMiddlewareServices(builder.Configuration); // Passa a Configuration
+builder.Services.AddHarnessServices();
+builder.Services.AddSkillTreeServices();
 
 var app = builder.Build();
 
@@ -59,9 +71,11 @@ app.UseHttpsRedirection();
 
 // Importante: Autenticação antes de Autorização
 // A ORDEM AQUI É FUNDAMENTAL:
-app.UseAuthentication(); // 1º Processa o Token e valida a identidade
-app.UseAuthorization();  // 2º Avalia as Roles e Permissões do endpoint
+app.UseAuthentication(); // 1. Autentica e lê as claims
+app.UseMiddleware<TenantMiddleware>(); // 2. Extrai a claim "TenantId" para o TenantContext
+app.UseMiddleware<AuditLoggingMiddleware>(); // Intercepta requisições para log de auditoria no MongoDb
+app.UseAuthorization();  // 3. Avalia as permissões
 
 app.MapControllers();
 
-app.Run();
+app.Run();public partial class Program { }

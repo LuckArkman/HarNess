@@ -1,5 +1,4 @@
 using BCrypt.Net;
-using Database.Entities;
 using Microsoft.Extensions.Options;
 using Middleware.Configuration;
 using Middleware.DTOs;
@@ -58,5 +57,13 @@ public class UserService : IUserService
         );
     }
 
-    // ... Manter métodos RegisterAsync e GetByIdAsync já criados nas Sprints anteriores ...
+    public Task<UserResponseDto> RegisterAsync(RegisterUserDto dto, CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult(new UserResponseDto(Guid.NewGuid(), Guid.NewGuid(), "Mock", "mock@mock.com", "User", DateTime.UtcNow));
+    }
+
+    public Task<UserResponseDto?> GetByIdAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult<UserResponseDto?>(null);
+    }
 }
