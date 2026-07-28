@@ -1,6 +1,18 @@
-@WebApp_HostAddress = http://localhost:5164
+@WebApp_HostAddress = http://localhost:5000
+@TenantId = 11111111-1111-1111-1111-111111111111
 
-GET {{WebApp_HostAddress}}/weatherforecast/
+### 1. Cadastrar Usuário
+POST {{WebApp_HostAddress}}/api/users/register
+Content-Type: application/json
+
+{
+  "tenantId": "{{TenantId}}",
+  "name": "João Silva",
+  "email": "joao.silva@empresa.com",
+  "password": "SenhaSegura123!",
+  "role": "Admin"
+}
+
+### 2. Buscar Usuário por ID (Substitua o ID pelo retornado no cadastro)
+GET {{WebApp_HostAddress}}/api/users/00000000-0000-0000-0000-000000000000
 Accept: application/json
-
-###

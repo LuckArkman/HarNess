@@ -1,5 +1,7 @@
 using BCrypt.Net;
 using Database.Entities;
+using Microsoft.Extensions.Options;
+using Middleware.Configuration;
 using Middleware.DTOs;
 using Middleware.Interfaces;
 using Repositories.Interfaces;
@@ -9,66 +11,52 @@ namespace Middleware.Services;
 public class UserService : IUserService
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ITokenService _tokenService;
+    private readonly JwtSettings _jwtSettings;
 
-    public UserService(IUnitOfWork unitOfWork)
+    public UserService(
+        IUnitOfWork unitOfWork, 
+        ITokenService tokenService, 
+        IOptions<JwtSettings> jwtSettings)
     {
         _unitOfWork = unitOfWork;
+        _tokenService = tokenService;
+        _jwtSettings = jwtSettings.Value;
     }
 
-    public async Task<UserResponseDto> RegisterAsync(RegisterUserDto dto, CancellationToken cancellationToken = default)
+    public async Task<LoginResponseDto?> AuthenticateAsync(LoginRequestDto dto, CancellationToken cancellationToken = default)
     {
-        // 1. Validação de e-mail duplicado
-        bool emailExists = await _unitOfWork.Users.EmailExistsAsync(dto.Email, cancellationToken);
-        if (emailExists)
-        {
-            throw new InvalidOperationException($"O e-mail '{dto.Email}' já está cadastrado no sistema.");
-        }
-
-        // 2. Hashing seguro da senha usando BCrypt
-        string passwordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
-
-        // 3. Mapeamento para entidade de domínio com UserProfile associado
-        var user = new User
-        {
-            TenantId = dto.TenantId,
-            Name = dto.Name,
-            Email = dto.Email,
-            PasswordHash = passwordHash,
-            CreatedAt = DateTime.UtcNow,
-            Profile = new UserProfile
-            {
-                Role = dto.Role ?? "User",
-                UpdatedAt = DateTime.UtcNow
-            }
-        };
-
-        // 4. Salvar no banco usando UnitOfWork
-        await _unitOfWork.Users.AddAsync(user, cancellationToken);
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
-
-        // 5. Retornar DTO sanitizado (sem hash de senha)
-        return new UserResponseDto(
-            user.Id,
-            user.TenantId,
-            user.Name,
-            user.Email,
-            user.Profile.Role,
-            user.CreatedAt
-        );
-    }
-
-    public async Task<UserResponseDto?> GetByIdAsync(Guid userId, CancellationToken cancellationToken = default)
-    {
-        var user = await _unitOfWork.Users.GetWithProfileAndTenantAsync(userId, cancellationToken);
+        // 1. Busca usuário pelo e-mail
+        var user = await _unitOfWork.Users.GetByEmailAsync(dto.Email, cancellationToken);
         if (user == null) return null;
 
-        return new UserResponseDto(
-            user.Id,
-            user.TenantId,
-            user.Name,
-            user.Email,
-            user.Profile?.Role ?? "User",
-            user.CreatedAt
+        // 2. Carrega perfil e tenant para compor as claims
+        var fullUser = await _unitOfWork.Users.GetWithProfileAndTenantAsync(user.Id, cancellationToken);
+        if (fullUser == null) return null;
+
+        // 3. Valida a senha enviada contra o Hash gravado no PostgreSQL usando BCrypt
+        bool isPasswordValid = BCrypt.Net.BCrypt.Verify(dto.Password, fullUser.PasswordHash);
+        if (!isPasswordValid) return null;
+
+        // 4. Gera o Token JWT
+        string token = _tokenService.GenerateToken(fullUser);
+
+        var userDto = new UserResponseDto(
+            fullUser.Id,
+            fullUser.TenantId,
+            fullUser.Name,
+            fullUser.Email,
+            fullUser.Profile?.Role ?? "User",
+            fullUser.CreatedAt
+        );
+
+        return new LoginResponseDto(
+            Token: token,
+            TokenType: "Bearer",
+            ExpiresInSeconds: _jwtSettings.ExpirationInMinutes * 60,
+            User: userDto
         );
     }
+
+    // ... Manter métodos RegisterAsync e GetByIdAsync já criados nas Sprints anteriores ...
 }

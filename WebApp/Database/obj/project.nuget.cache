@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Hxec+UY1s9M=",
+  "dgSpecHash": "DCdo9OyWv1A=",
   "success": true,
   "projectFilePath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj",
   "expectedPackageFiles": [
@@ -26,8 +26,10 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "warningLevel": 1,
       "message": "Package 'Npgsql' 8.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-x9vc-6hfv-hg8c",
+      "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj",
+      "warningLevel": 1,
+      "filePath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj",
       "libraryId": "Npgsql",
       "targetGraphs": [
         "net8.0"

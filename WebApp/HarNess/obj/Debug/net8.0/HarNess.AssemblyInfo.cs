@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HarNess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+085c9a05d446871bf5f486b3d9ff8b073079f30a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d184d8e478873b88f284190c6109ab83bebb6c6")]
 [assembly: System.Reflection.AssemblyProductAttribute("HarNess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HarNess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
