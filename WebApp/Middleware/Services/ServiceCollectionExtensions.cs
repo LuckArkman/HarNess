@@ -21,6 +21,17 @@ public static class ServiceCollectionExtensions
         // Registro de Serviços da Camada
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IUserService, UserService>();
+        
+        // Registrar HttpContextAccessor e CurrentUserService
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+// Configuração de Políticas de Autorização
+        services.AddAuthorization(options =>
+        {
+            options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
+            options.AddPolicy("UserOrAdmin", policy => policy.RequireRole("User", "Admin"));
+        });
 
         // Configuração da Autenticação JWT Bearer
         var key = Encoding.UTF8.GetBytes(jwtSettings.SecretKey);

@@ -58,8 +58,9 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Importante: Autenticação antes de Autorização
-app.UseAuthentication(); 
-app.UseAuthorization();
+// A ORDEM AQUI É FUNDAMENTAL:
+app.UseAuthentication(); // 1º Processa o Token e valida a identidade
+app.UseAuthorization();  // 2º Avalia as Roles e Permissões do endpoint
 
 app.MapControllers();
 

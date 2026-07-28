@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Middleware.DTOs;
 using Middleware.Interfaces;
@@ -8,96 +9,22 @@ namespace WebApp.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Produces("application/json")]
+[Authorize] // EXIGE AUTENTICAÇÃO JWT PARA TODOS OS ENDPOINTS DESTA CONTROLLER POR PADRÃO
 public class UsersController : ControllerBase
 {
     private readonly IUserService _userService;
+    private readonly ICurrentUserService _currentUserService;
 
-    public UsersController(IUserService userService)
+    public UsersController(IUserService userService, ICurrentUserService currentUserService)
     {
         _userService = userService;
+        _currentUserService = currentUserService;
     }
 
     /// <summary>
-    /// Cadastra um novo usuário na plataforma.
+    /// Endpoint público para login de usuários.
     /// </summary>
-    /// <param name="request">Dados do usuário a ser registrado.</param>
-    /// <param name="cancellationToken">Token de cancelamento da requisição.</param>
-    /// <returns>Retorna os dados do usuário recém-criado.</returns>
-    [HttpPost("register")]
-    [ProducesResponseType(typeof(UserResponse), StatusCodes.Status201Created)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> Register([FromBody] RegisterUserRequest request, CancellationToken cancellationToken)
-    {
-        if (!ModelState.IsValid)
-        {
-            return BadRequest(ModelState);
-        }
-
-        try
-        {
-            // Mapeamento do DTO do contrato HTTP para o DTO de serviço
-            var serviceDto = new RegisterUserDto(
-                request.TenantId,
-                request.Name,
-                request.Email,
-                request.Password,
-                request.Role
-            );
-
-            var result = await _userService.RegisterAsync(serviceDto, cancellationToken);
-
-            // Mapeamento de retorno para o DTO da API
-            var response = new UserResponse(
-                result.Id,
-                result.TenantId,
-                result.Name,
-                result.Email,
-                result.Role,
-                result.CreatedAt
-            );
-
-            return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
-        }
-        catch (InvalidOperationException ex)
-        {
-            // Conflito: E-mail já cadastrado
-            return Conflict(new { message = ex.Message });
-        }
-    }
-
-    /// <summary>
-    /// Obtém os dados de um usuário pelo seu ID.
-    /// </summary>
-    /// <param name="id">Identificador único do usuário (GUID).</param>
-    /// <param name="cancellationToken">Token de cancelamento.</param>
-    /// <returns>Dados do usuário encontrado.</returns>
-    [HttpGet("{id:guid}")]
-    [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
-    {
-        var result = await _userService.GetByIdAsync(id, cancellationToken);
-        if (result == null)
-        {
-            return NotFound(new { message = "Usuário não encontrado." });
-        }
-
-        var response = new UserResponse(
-            result.Id,
-            result.TenantId,
-            result.Name,
-            result.Email,
-            result.Role,
-            result.CreatedAt
-        );
-
-        return Ok(response);
-    }
-    
-    /// <summary>
-    /// Autentica o usuário e gera o token de acesso JWT.
-    /// </summary>
+    [AllowAnonymous] // Isenta este endpoint da exigência de Token JWT
     [HttpPost("/api/auth/login")]
     [ProducesResponseType(typeof(LoginResponseDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -113,16 +40,89 @@ public class UsersController : ControllerBase
     }
 
     /// <summary>
-    /// Exemplo de endpoint protegido (Requer Token JWT Válido no Header)
+    /// Cadastra um novo usuário. Restrito apenas para usuários com Role "Admin".
     /// </summary>
-    [Microsoft.AspNetCore.Authorization.Authorize]
-    [HttpGet("me")]
-    public IActionResult GetCurrentUser()
+    [HttpPost("register")]
+    [Authorize(Roles = "Admin")] // Apenas Admins podem cadastrar novos usuários
+    [ProducesResponseType(typeof(UserResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)] // 401: Token Ausente ou Inválido
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]    // 403: Usuário Autenticado, mas não é Admin
+    public async Task<IActionResult> Register([FromBody] RegisterUserRequest request, CancellationToken cancellationToken)
     {
-        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-        var tenantId = User.FindFirst("TenantId")?.Value;
-        var email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+        try
+        {
+            var serviceDto = new RegisterUserDto(
+                request.TenantId,
+                request.Name,
+                request.Email,
+                request.Password,
+                request.Role
+            );
 
-        return Ok(new { userId, tenantId, email });
+            var result = await _userService.RegisterAsync(serviceDto, cancellationToken);
+
+            var response = new UserResponse(
+                result.Id,
+                result.TenantId,
+                result.Name,
+                result.Email,
+                result.Role,
+                result.CreatedAt
+            );
+
+            return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new { message = ex.Message });
+        }
+    }
+
+    /// <summary>
+    /// Obtém dados do usuário atual a partir do Token JWT extraído.
+    /// </summary>
+    [HttpGet("me")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public IActionResult GetMe()
+    {
+        return Ok(new
+        {
+            UserId = _currentUserService.UserId,
+            TenantId = _currentUserService.TenantId,
+            Email = _currentUserService.Email,
+            Role = _currentUserService.Role,
+            IsAdmin = _currentUserService.IsAdmin
+        });
+    }
+
+    /// <summary>
+    /// Obtém um usuário por ID. Permite acesso para Admin ou o próprio usuário logado.
+    /// </summary>
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        // Regra de segurança: Se não for Admin e tentar ver o id de outro usuário -> 403 Forbidden
+        if (!_currentUserService.IsAdmin && _currentUserService.UserId != id)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new { message = "Acesso negado aos dados deste usuário." });
+        }
+
+        var result = await _userService.GetByIdAsync(id, cancellationToken);
+        if (result == null)
+        {
+            return NotFound(new { message = "Usuário não encontrado." });
+        }
+
+        return Ok(new UserResponse(
+            result.Id,
+            result.TenantId,
+            result.Name,
+            result.Email,
+            result.Role,
+            result.CreatedAt
+        ));
     }
 }
