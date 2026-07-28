@@ -1,0 +1,314 @@
+{
+  "format": 1,
+  "restore": {
+    "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/Middleware.csproj": {}
+  },
+  "projects": {
+    "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj",
+        "projectName": "Database",
+        "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj",
+        "packagesPath": "/home/mplopes/.nuget/packages/",
+        "outputPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/mplopes/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj",
+        "projectName": "HarNess",
+        "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj",
+        "packagesPath": "/home/mplopes/.nuget/packages/",
+        "outputPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/mplopes/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/Repositories.csproj": {
+                "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/Repositories.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/Middleware.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/Middleware.csproj",
+        "projectName": "Middleware",
+        "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/Middleware.csproj",
+        "packagesPath": "/home/mplopes/.nuget/packages/",
+        "outputPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/mplopes/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj": {
+                "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/HarNess/HarNess.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/Repositories.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/Repositories.csproj",
+        "projectName": "Repositories",
+        "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/Repositories.csproj",
+        "packagesPath": "/home/mplopes/.nuget/packages/",
+        "outputPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Repositories/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/mplopes/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "/usr/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj": {
+                "projectPath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Database/Database.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.28, 8.0.28]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
