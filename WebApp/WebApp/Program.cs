@@ -1,17 +1,20 @@
 using Database.Contexts;
 using Microsoft.EntityFrameworkCore;
+using Repositories.Extensions; // Importa o método de extensão
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Adiciona Serviços da API
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Configura a conexão do PostgreSQL via EF Core
+// Database Context
 var connectionString = builder.Configuration.GetConnectionString("PostgreSQL");
 builder.Services.AddDbContext<PostgresDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+// Injeção dos Repositórios e UnitOfWork
+builder.Services.AddRepositories();
 
 var app = builder.Build();
 
