@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "PL3PVStu6fk=",
+  "dgSpecHash": "vfaRAn0s6VY=",
   "success": true,
   "projectFilePath": "/run/media/mplopes/be4865c3-a783-4ad8-8d35-f8b7d865948d/HarNess/WebApp/Middleware/Middleware.csproj",
   "expectedPackageFiles": [
+    "/home/mplopes/.nuget/packages/bcrypt.net-next/4.2.0/bcrypt.net-next.4.2.0.nupkg.sha512",
     "/home/mplopes/.nuget/packages/microsoft.entityframeworkcore/8.0.0/microsoft.entityframeworkcore.8.0.0.nupkg.sha512",
     "/home/mplopes/.nuget/packages/microsoft.entityframeworkcore.abstractions/8.0.0/microsoft.entityframeworkcore.abstractions.8.0.0.nupkg.sha512",
     "/home/mplopes/.nuget/packages/microsoft.entityframeworkcore.analyzers/8.0.0/microsoft.entityframeworkcore.analyzers.8.0.0.nupkg.sha512",

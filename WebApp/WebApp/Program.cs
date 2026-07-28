@@ -1,20 +1,25 @@
 using Database.Contexts;
 using Microsoft.EntityFrameworkCore;
-using Repositories.Extensions; // Importa o método de extensão
+using Middleware.Extensions;
+using Repositories.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Controllers e Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Database Context
+// 1. Camada Database: DbContext
 var connectionString = builder.Configuration.GetConnectionString("PostgreSQL");
 builder.Services.AddDbContext<PostgresDbContext>(options =>
     options.UseNpgsql(connectionString));
 
-// Injeção dos Repositórios e UnitOfWork
+// 2. Camada Repositories: Repositórios Genéricos + Específicos + UnitOfWork
 builder.Services.AddRepositories();
+
+// 3. Camada Middleware: Serviços de Negócio (UserService)
+builder.Services.AddMiddlewareServices();
 
 var app = builder.Build();
 
